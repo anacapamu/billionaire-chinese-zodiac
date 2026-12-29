@@ -4,7 +4,8 @@ Find out how many billionaires share your Chinese zodiac animal.
 
 Enter a birthday and a red envelope opens on your animal, how many billionaires
 share it and the three richest. Below it, stacks of coins compare all twelve
-animals; tap one to look at it. The data is everyone on Forbes' real-time
+animals; tap one to look at it. You can also look up a billionaire by name, and
+compare their animal with yours. The data is everyone on Forbes' real-time
 list with a known birth year, as of the date shown behind the "i" button.
 
 ## Run it
@@ -78,11 +79,12 @@ caveats.
 | `index.html` | the page |
 | `styles.css` | colours and layout |
 | `zodiac.js` | zodiac arithmetic, DOM-free so it can be unit-tested |
-| `app.js` | the birthday form, the envelope and the coin stacks |
+| `search.js` | name search, also DOM-free |
+| `app.js` | the birthday form, the name search, the envelope and the coin stacks |
 | `animals/` | zodiac pictures, copied from `chinese-games/shared/animals/flat` |
 | `data/billionaires.json` | generated: per-person records and per-animal totals |
 | `data/new-year-dates.js` | generated: Chinese New Year dates, 1900–2050 |
 | `scripts/fetch_billionaires.py` | downloads the latest list |
 | `scripts/build_data.py` | the generator |
 | `raw/billionaires.csv` | the source CSV |
-| `test/zodiac.test.mjs` | unit tests |
+| `test/` | unit tests |

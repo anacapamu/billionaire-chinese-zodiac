@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Billionaire Chinese Zodiac</title>
-<meta name="description" content="Enter your birthday to see how many billionaires share your Chinese zodiac animal.">
+<meta name="description" content="See how many billionaires share your Chinese zodiac animal, or look one up by name.">
 <meta name="theme-color" content="#d3172c">
 <link rel="icon" href="animals/dragon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap">
+<!-- only the twelve animal characters -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E9%BC%A0%E7%89%9B%E8%99%8E%E5%85%94%E9%BE%99%E8%9B%87%E9%A9%AC%E7%BE%8A%E7%8C%B4%E9%B8%A1%E7%8B%97%E7%8C%AA&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,7 +21,27 @@
 
   <div class="ask" id="ask">
     <img class="ask__animal" src="animals/dragon-yay.svg" alt="">
-    <h1>Which billionaires share your zodiac?</h1>
+    <h1 id="question">Which billionaires share your zodiac?</h1>
+  </div>
+
+  <div class="controls">
+    <div class="tabs">
+      <button type="button" id="tab-birthday" aria-pressed="true">My birthday</button>
+      <button type="button" id="tab-person" aria-pressed="false">A billionaire</button>
+    </div>
+
+    <form class="finder" id="finder" novalidate>
+      <input type="date" id="birthday" min="1900-01-31" required aria-label="Your birthday" aria-describedby="error">
+      <button type="submit">Open</button>
+      <p class="finder__error" id="error" role="alert" hidden></p>
+    </form>
+
+    <div class="search" id="search" hidden>
+      <input type="search" id="name" placeholder="Try Elon Musk" autocomplete="off" spellcheck="false"
+             role="combobox" aria-label="Billionaire’s name" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
+      <div class="matches" id="matches" role="listbox" aria-label="Matches" hidden></div>
+      <p class="matches no-match" id="no-match" role="status" hidden></p>
+    </div>
   </div>
 
   <div class="answer" id="answer" aria-live="polite" hidden>
@@ -27,20 +49,8 @@
       <span class="answer__han" id="han" aria-hidden="true"></span>
       <img id="portrait" alt="">
     </div>
-    <div class="answer__facts">
-      <p class="answer__you" id="you"></p>
-      <p class="answer__count" id="count"></p>
-      <p class="answer__label" id="label"></p>
-      <ol class="richest" id="richest" aria-label="The three richest"></ol>
-    </div>
+    <div class="answer__facts" id="facts"></div>
   </div>
-
-  <form class="finder" id="finder" novalidate>
-    <label for="birthday">Your birthday</label>
-    <input type="date" id="birthday" min="1900-01-31" required aria-describedby="error">
-    <button type="submit">Open</button>
-    <p class="finder__error" id="error" role="alert" hidden></p>
-  </form>
 </section>
 
 <section class="stacks" aria-labelledby="stacks-title">
