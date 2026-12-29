@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billionaire Chinese Zodiac</title>
+<meta name="description" content="Enter your birthday to see how many billionaires share your Chinese zodiac animal.">
+<meta name="theme-color" content="#d3172c">
+<link rel="icon" href="animals/dragon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="envelope">
+  <button type="button" class="info" id="info-open" aria-label="About the numbers">i</button>
+
+  <div class="ask" id="ask">
+    <img class="ask__animal" src="animals/dragon-yay.svg" alt="">
+    <h1>Which billionaires share your zodiac?</h1>
+  </div>
+
+  <div class="answer" id="answer" aria-live="polite" hidden>
+    <div class="answer__portrait">
+      <span class="answer__han" id="han" aria-hidden="true"></span>
+      <img id="portrait" alt="">
+    </div>
+    <div class="answer__facts">
+      <p class="answer__you" id="you"></p>
+      <p class="answer__count" id="count"></p>
+      <p class="answer__label" id="label"></p>
+      <ol class="richest" id="richest" aria-label="The three richest"></ol>
+    </div>
+  </div>
+
+  <form class="finder" id="finder" novalidate>
+    <label for="birthday">Your birthday</label>
+    <input type="date" id="birthday" min="1900-01-31" required aria-describedby="error">
+    <button type="submit">Open</button>
+    <p class="finder__error" id="error" role="alert" hidden></p>
+  </form>
+</section>
+
+<section class="stacks" aria-labelledby="stacks-title">
+  <h2 id="stacks-title">Who has the most?</h2>
+  <div class="chart" id="chart"></div>
+  <p class="key"><i class="coin"></i> = 10 billionaires</p>
+</section>
+
+<dialog id="info" aria-labelledby="info-title">
+  <h2 id="info-title">About the numbers</h2>
+  <ul>
+    <li><b>2,564 people</b> from the Forbes 2023 list. 76 more have no known birth year.</li>
+    <li><b>Zodiac years start at Chinese New Year</b>, not 1 January. Born in January or February? You may be the animal before.</li>
+    <li><b>375 are best guesses.</b> Only their birth year is known.</li>
+  </ul>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
