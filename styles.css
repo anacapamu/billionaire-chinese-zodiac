@@ -63,6 +63,9 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Any author `display` beats the browser's own [hidden] rule, so restate it. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--surface-0);
@@ -355,6 +358,11 @@ h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
 
 .bar-value {
   font-size: 14px;
+  /* Halo, so the even-split line does not run through the digits. */
+  paint-order: stroke;
+  stroke: var(--surface-1);
+  stroke-width: 6px;
+  stroke-linejoin: round;
   font-variant-numeric: tabular-nums;
   fill: var(--text-secondary);
 }

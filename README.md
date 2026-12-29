@@ -19,20 +19,55 @@ Then open <http://localhost:8000>.
 
 A birthday can be linked to directly: `?b=1964-01-12`.
 
-## Publish
+## Deploy
 
-`.github/workflows/deploy-pages.yml` runs the tests and then publishes the site
-to GitHub Pages on every push to `main`, and can be run by hand from the Actions
-tab. It stages only the files the browser needs — the source CSV, the build
-script and the tests stay in the repo and off the published site.
+The site is hosted on GitHub Pages from this repo, at its own subdomain of
+ninagetsbored.com: `billionaires.ninagetsbored.com`. The blog (`ngb-v2`) stays at
+the main address and neither repo knows about the other. A subdomain costs
+nothing extra; it is one more DNS record on a domain you already own.
 
-It needs one setting before the first run: **Settings → Pages → Build and
-deployment → Source → GitHub Actions**. Without it the deploy step fails with a
-"Pages site not found" error.
+After the one-time setup below, every push to `main` runs the tests and
+publishes (`.github/workflows/deploy-pages.yml`). To publish by hand: Actions →
+Deploy to GitHub Pages → Run workflow.
 
-Every path in the page is relative, so it works from a project page
-(`https://<user>.github.io/billionaire-chinese-zodiac/`) with no base-path
-configuration.
+### One-time setup
+
+1. **Turn Pages on.** In this repo: Settings → Pages → Build and deployment →
+   Source → **GitHub Actions**. Do this before merging to `main`, or the first
+   deploy fails; if it did, re-run it from the Actions tab.
+2. **Verify the domain**, once for all sites. In your *account* settings (not the
+   repo's): Pages → Add a domain → `ninagetsbored.com`, then add the TXT record
+   it shows you. This stops anyone else from claiming your subdomains on GitHub
+   Pages.
+3. **Set the address.** Back in this repo: Settings → Pages → Custom domain →
+   `billionaires.ninagetsbored.com` → Save. Do this before step 4, so the
+   subdomain never points at GitHub unclaimed.
+4. **Add the DNS record**, wherever ninagetsbored.com's DNS is managed:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | CNAME | `billionaires` | `anacapamu.github.io` |
+
+   The value is the account's address, without the repo name. Leave the records
+   the blog uses alone.
+5. **Turn on HTTPS.** When the DNS check on the Pages screen passes (minutes,
+   sometimes up to a day), tick **Enforce HTTPS**.
+
+To use another name, change it in steps 3 and 4. Nothing in the code depends on
+the address: every path in the page is relative.
+
+There is no `CNAME` file here, unlike in `chinese-games`. That repo publishes
+from a branch, where the file sets the address. GitHub ignores it for sites
+published by a workflow, so here the setting in step 3 is what counts.
+
+### The next random site
+
+Give it its own repo and repeat steps 1, 3, 4 and 5 with a new subdomain. For a
+static site, copy `deploy-pages.yml` and change the files it stages and the test
+command. Add one DNS record per site and avoid a wildcard (`*`) record: GitHub
+warns that it leaves unused names open to takeover, even on a verified domain.
+
+If you retire a site, delete its DNS record too.
 
 ## Test
 
@@ -46,7 +81,7 @@ and check the built dataset for internal consistency.
 ## The one thing that is easy to get wrong
 
 A Chinese zodiac year does **not** start on 1 January. It starts at Chinese New
-Year, which drifts between 21 January and 21 February. So a birthday in January
+Year, which drifts between 21 January and 20 February. So a birthday in January
 or early February belongs to the *previous* animal.
 
 Jeff Bezos, born 12 January 1964, is the standard example: New Year 1964 fell on
