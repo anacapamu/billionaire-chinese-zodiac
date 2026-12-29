@@ -128,7 +128,7 @@ test("spot-checks land on the right person and animal", () => {
     ["Elon Musk", "Pig"],
     ["Jeff Bezos", "Rabbit"],
     ["Bill Gates", "Goat"],
-    ["Warren Buffett", "Horse"],
+    ["Larry Ellison", "Monkey"],
     ["Mark Zuckerberg", "Rat"],
   ]) {
     assert.equal(byName.get(name)?.animal, animal, name);
