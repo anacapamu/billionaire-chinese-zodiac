@@ -47,7 +47,7 @@ jobs:
       - name: Stage the static site
         run: |
           mkdir -p _site/data
-          cp index.html styles.css app.js zodiac.js _site/
+          cp index.html styles.css app.js zodiac.js search.js _site/
           cp data/billionaires.json data/new-year-dates.js _site/data/
           cp -r animals _site/
           echo "Staged:" && find _site -type f | sort
