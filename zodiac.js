@@ -5,21 +5,19 @@ export { FIRST_YEAR, LAST_YEAR };
 
 // 1900 was a year of the Rat, so (year - 4) % 12 indexes this list.
 export const ANIMALS = [
-  { name: "Rat",     glyph: "🐀" },
-  { name: "Ox",      glyph: "🐂" },
-  { name: "Tiger",   glyph: "🐅" },
-  { name: "Rabbit",  glyph: "🐇" },
-  { name: "Dragon",  glyph: "🐉" },
-  { name: "Snake",   glyph: "🐍" },
-  { name: "Horse",   glyph: "🐎" },
-  { name: "Goat",    glyph: "🐐" },
-  { name: "Monkey",  glyph: "🐒" },
-  { name: "Rooster", glyph: "🐓" },
-  { name: "Dog",     glyph: "🐕" },
-  { name: "Pig",     glyph: "🐖" },
+  { name: "Rat", plural: "Rats", han: "鼠" },
+  { name: "Ox", plural: "Oxen", han: "牛" },
+  { name: "Tiger", plural: "Tigers", han: "虎" },
+  { name: "Rabbit", plural: "Rabbits", han: "兔" },
+  { name: "Dragon", plural: "Dragons", han: "龙" },
+  { name: "Snake", plural: "Snakes", han: "蛇" },
+  { name: "Horse", plural: "Horses", han: "马" },
+  { name: "Goat", plural: "Goats", han: "羊" },
+  { name: "Monkey", plural: "Monkeys", han: "猴" },
+  { name: "Rooster", plural: "Roosters", han: "鸡" },
+  { name: "Dog", plural: "Dogs", han: "狗" },
+  { name: "Pig", plural: "Pigs", han: "猪" },
 ];
-
-export const GLYPH_BY_NAME = new Map(ANIMALS.map((a) => [a.name, a.glyph]));
 
 /** Gregorian date of Chinese New Year for a year in the table's range. */
 export function newYearOf(year) {

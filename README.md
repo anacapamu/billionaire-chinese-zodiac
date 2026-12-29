@@ -2,9 +2,10 @@
 
 Find out how many billionaires share your Chinese zodiac animal.
 
-Enter a birthday, get the animal, and see it against all 2,564 billionaires on
-the Forbes 2023 list who have a known birth year — as a headline count, the
-richest people who share your sign, and a bar chart of the whole cycle.
+Enter a birthday and a red envelope opens on your animal, how many billionaires
+share it and the three richest. Below it, stacks of coins compare all twelve
+animals; tap one to look at it. The data is the 2,564 people on the Forbes 2023
+list with a known birth year.
 
 ## Run it
 
@@ -21,53 +22,50 @@ A birthday can be linked to directly: `?b=1964-01-12`.
 
 ## Deploy
 
-The site is hosted on GitHub Pages from this repo, at its own subdomain of
-ninagetsbored.com: `billionaires.ninagetsbored.com`. The blog (`ngb-v2`) stays at
-the main address and neither repo knows about the other. A subdomain costs
-nothing extra; it is one more DNS record on a domain you already own.
+The site is hosted on GitHub Pages as a path on the main domain:
+`ninagetsbored.com/billionaire-chinese-zodiac/`. The path is the repo's name, so
+renaming the repo (say, to `billionaires`) changes the address. Nothing in the
+code depends on it: every path in the page is relative.
 
-After the one-time setup below, every push to `main` runs the tests and
-publishes (`.github/workflows/deploy-pages.yml`). To publish by hand: Actions →
-Deploy to GitHub Pages → Run workflow.
+Every push to `main` runs the tests and publishes
+(`.github/workflows/deploy-pages.yml`). To publish by hand: Actions → Deploy to
+GitHub Pages → Run workflow.
 
-### One-time setup
+### Once, for all sites
 
-1. **Turn Pages on.** In this repo: Settings → Pages → Build and deployment →
-   Source → **GitHub Actions**. Do this before merging to `main`, or the first
-   deploy fails; if it did, re-run it from the Actions tab.
-2. **Verify the domain**, once for all sites. In your *account* settings (not the
-   repo's): Pages → Add a domain → `ninagetsbored.com`, then add the TXT record
-   it shows you. This stops anyone else from claiming your subdomains on GitHub
-   Pages.
-3. **Set the address.** Back in this repo: Settings → Pages → Custom domain →
-   `billionaires.ninagetsbored.com` → Save. Do this before step 4, so the
-   subdomain never points at GitHub unclaimed.
-4. **Add the DNS record**, wherever ninagetsbored.com's DNS is managed:
+GitHub lets one repo per account, named `<account>.github.io`, share its custom
+domain with every other repo's Pages site. Making the blog that repo is what puts
+each side project at `ninagetsbored.com/<repo-name>/`, with no new DNS records.
 
-   | Type | Name | Value |
-   |---|---|---|
-   | CNAME | `billionaires` | `anacapamu.github.io` |
+1. In `ngb-v2`: Settings → General → Repository name → `anacapamu.github.io`.
+2. In the same repo: Settings → Pages. Check that Custom domain is still
+   `ninagetsbored.com` (enter it again if not) and that Source is still GitHub
+   Actions.
+3. Actions → re-run the latest deploy, then check that ninagetsbored.com loads.
+   To undo all of this, rename the repo back.
 
-   The value is the account's address, without the repo name. Leave the records
-   the blog uses alone.
-5. **Turn on HTTPS.** When the DNS check on the Pages screen passes (minutes,
-   sometimes up to a day), tick **Enforce HTTPS**.
+`chinese-games` has its own custom domain, so it is not affected.
 
-To use another name, change it in steps 3 and 4. Nothing in the code depends on
-the address: every path in the page is relative.
+### For this site, and each new one
 
-There is no `CNAME` file here, unlike in `chinese-games`. That repo publishes
-from a branch, where the file sets the address. GitHub ignores it for sites
-published by a workflow, so here the setting in step 3 is what counts.
+1. Settings → Pages → Build and deployment → Source → **GitHub Actions**. Do this
+   before merging to `main`, or the first deploy fails; if it did, re-run it.
+2. Leave **Custom domain** empty. That is what makes the site use the shared one.
+3. Merge to `main`.
 
-### The next random site
+For a new static site, copy `deploy-pages.yml` and change the files it stages and
+the test command. Use relative paths in the page (`app.js`, not `/app.js`), and
+do not name the repo after a blog folder such as `Lists` or `Museum`.
 
-Give it its own repo and repeat steps 1, 3, 4 and 5 with a new subdomain. For a
-static site, copy `deploy-pages.yml` and change the files it stages and the test
-command. Add one DNS record per site and avoid a wildcard (`*`) record: GitHub
-warns that it leaves unused names open to takeover, even on a verified domain.
+### Linking from the blog
 
-If you retire a site, delete its DNS record too.
+The blog loads its own links without leaving the page, which would open a side
+project inside the blog's layout. Turn that off for the link, using HTML in the
+Markdown:
+
+```html
+<a href="https://ninagetsbored.com/billionaire-chinese-zodiac/" data-router-ignore>Billionaire zodiac</a>
+```
 
 ## Test
 
@@ -108,9 +106,10 @@ and how they are handled.
 | Path | What it is |
 |---|---|
 | `index.html` | the page |
-| `styles.css` | tokens, layout, light/dark themes |
+| `styles.css` | colours and layout |
 | `zodiac.js` | zodiac arithmetic, DOM-free so it can be unit-tested |
-| `app.js` | form handling, the result panel, the SVG bar chart |
+| `app.js` | the birthday form, the envelope and the coin stacks |
+| `animals/` | zodiac pictures, copied from `chinese-games/shared/animals/flat` |
 | `data/billionaires.json` | generated: per-person records and per-animal totals |
 | `data/new-year-dates.js` | generated: Chinese New Year dates, 1900–2050 |
 | `scripts/build_data.py` | the generator |
