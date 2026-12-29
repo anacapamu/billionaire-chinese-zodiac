@@ -1,6 +1,6 @@
-"""Build the site's billionaire dataset from the raw Forbes 2023 CSV.
+"""Build the site's billionaire dataset from raw/billionaires.csv.
 
-Usage:  python3 scripts/build_data.py [path/to/Billionaires_Statistics_Dataset.csv]
+Usage:  python3 scripts/build_data.py [path/to/billionaires.csv]
 
 Reads the raw CSV (see data/SOURCES.md), assigns each billionaire a Chinese
 zodiac animal, and writes:
@@ -53,40 +53,39 @@ def main():
     cny = new_year_table()
 
     people = []
-    exact = approximate = skipped = 0
+    exact = approximate = no_birth = below = 0
+    as_of = None
 
-    with open(src, encoding="utf-8-sig") as fh:
+    with open(src, encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            year = row["birthYear"].strip()
-            if not year:
-                skipped += 1  # no birth year at all -> cannot place them
+            as_of = row["list_date"]
+            worth = float(row["worth_musd"])
+            if worth < 1000:
+                below += 1  # the live list keeps people who dip just under $1B
                 continue
-            year = int(year)
-            month = row["birthMonth"].strip()
-            day = row["birthDay"].strip()
+            if not row["birth_date"]:
+                no_birth += 1  # cannot place them
+                continue
+            born = date.fromisoformat(row["birth_date"])
 
-            # Forbes uses January 1 as a placeholder when it only knows someone's
-            # age, which is true of ~15% of the list. Those dates are not real, so
-            # falling back on the Chinese New Year boundary would wrongly push all
-            # of them into the previous animal. For them we use the birth year
-            # alone; only real dates get the exact boundary treatment.
-            placeholder = not month or not day or (month == "1" and day == "1")
-            if placeholder:
-                animal = animal_for_zodiac_year(year)
+            # January 1 is a placeholder for "only the year is known", true of
+            # ~14% of the list. Those dates are not real, so the Chinese New Year
+            # boundary would wrongly push all of them into the previous animal.
+            # For them we use the birth year alone.
+            if (born.month, born.day) == (1, 1):
+                animal = animal_for_zodiac_year(born.year)
                 precision = "year"
                 approximate += 1
             else:
-                animal = animal_for_date(date(year, int(month), int(day)), cny)
+                animal = animal_for_date(born, cny)
                 precision = "date"
                 exact += 1
 
             people.append({
-                "name": row["personName"].strip(),
-                "worth": round(int(row["finalWorth"]) / 1000, 1),  # $M -> $B
-                "year": year,
-                "country": row["countryOfCitizenship"].strip(),
+                "name": row["name"].strip(),
+                "worth": round(worth / 1000, 1),  # $M -> $B
+                "year": born.year,
                 "source": row["source"].strip(),
-                "industry": row["industries"].strip(),
                 "animal": animal,
                 "precision": precision,
             })
@@ -99,9 +98,11 @@ def main():
 
     payload = {
         "meta": {
-            "source": "Forbes World's Billionaires 2023",
+            "source": "Forbes real-time billionaires, via komed3/rtb-api",
+            "asOf": as_of,
             "total": len(people),
-            "excludedNoBirthYear": skipped,
+            "excludedNoBirthYear": no_birth,
+            "excludedBelowBillion": below,
             "exactDates": exact,
             "yearOnlyDates": approximate,
         },
@@ -125,7 +126,7 @@ def main():
         fh.write("];\n")
 
     print("wrote %s (%d people)" % (out, len(people)))
-    print("  exact dates: %d, year-only: %d, dropped (no birth year): %d" % (exact, approximate, skipped))
+    print("  exact dates: %d, year-only: %d, dropped (no birth year): %d" % (exact, approximate, no_birth))
     print("wrote %s" % js)
     for a in ANIMALS:
         print("  %-8s %4d" % (a, counts[a]))

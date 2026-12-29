@@ -4,8 +4,8 @@ Find out how many billionaires share your Chinese zodiac animal.
 
 Enter a birthday and a red envelope opens on your animal, how many billionaires
 share it and the three richest. Below it, stacks of coins compare all twelve
-animals; tap one to look at it. The data is the 2,564 people on the Forbes 2023
-list with a known birth year.
+animals; tap one to look at it. The data is everyone on Forbes' real-time
+list with a known birth year, as of the date shown behind the "i" button.
 
 ## Run it
 
@@ -56,19 +56,20 @@ Jeff Bezos, born 12 January 1964, is the standard example: New Year 1964 fell on
 him wrong. This one places every exact date against the real New Year date for
 that year.
 
-## Rebuilding the data
-
-`data/billionaires.json` and `data/new-year-dates.js` are generated. To rebuild
-them from `raw/billionaires.csv`:
+## Updating the data
 
 ```sh
 pip install lunardate
-npm run build-data          # python3 scripts/build_data.py
+python3 scripts/fetch_billionaires.py   # latest list into raw/billionaires.csv
+npm run build-data                      # raw/ into data/
+npm test
 ```
 
-See [`data/SOURCES.md`](data/SOURCES.md) for where the data comes from and the
-two caveats that come with it — in particular the 375 placeholder birth dates
-and how they are handled.
+The tests name a few well-known people. If one fails, check whether that person
+has left the list before assuming the data is broken.
+
+See [`data/SOURCES.md`](data/SOURCES.md) for where the data comes from and its
+caveats.
 
 ## Layout
 
@@ -81,6 +82,7 @@ and how they are handled.
 | `animals/` | zodiac pictures, copied from `chinese-games/shared/animals/flat` |
 | `data/billionaires.json` | generated: per-person records and per-animal totals |
 | `data/new-year-dates.js` | generated: Chinese New Year dates, 1900–2050 |
+| `scripts/fetch_billionaires.py` | downloads the latest list |
 | `scripts/build_data.py` | the generator |
 | `raw/billionaires.csv` | the source CSV |
 | `test/zodiac.test.mjs` | unit tests |

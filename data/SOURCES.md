@@ -2,28 +2,19 @@
 
 ## Billionaires
 
-`raw/billionaires.csv` is the **Forbes World's Billionaires list for 2023**
-(2,640 people), as published in the widely mirrored "Billionaires Statistics
-Dataset". It carries each person's net worth, country, source of wealth, and —
-the field this site needs — a birth date.
+`raw/billionaires.csv` is Forbes' real-time billionaires list as of
+**29 December 2026** (3,346 people), from
+[komed3/rtb-api](https://github.com/komed3/rtb-api), a daily MIT-licensed mirror.
+`scripts/fetch_billionaires.py` downloads it.
 
-Retrieved from
-<https://github.com/LukaNdr/Billionaires-Data-Analysis>
-(`Billionaires Statistics Dataset.csv`).
-
-Two caveats travel with it:
-
-- **76 people have no birth year at all.** They are dropped, leaving 2,564.
-- **375 people carry `1/1/<year>` as their birth date.** That is Forbes'
-  placeholder for "we know their age, not their birthday", not a real date.
-  Since 1 January always falls *before* Chinese New Year, reading those as real
-  dates would push every one of them into the previous animal and visibly skew
-  the chart. They are placed by birth year alone instead. The remaining 2,189
-  use their exact date against the real New Year boundary.
-
-Because the placeholder years are themselves derived from a reported age, a
-handful may be off by one year — and therefore one animal. At this sample size
-that is noise, not signal, but it is worth knowing the numbers are not exact.
+- **122 people have no known birth date** and are left out.
+- **19 had slipped just under $1 billion** and are left out, leaving 3,205.
+- **452 have a birth date of 1 January**, which nearly always means only the year
+  is known. That date is always before Chinese New Year, so taking it literally
+  would move them all to the previous animal. They are placed by birth year
+  alone, and some may be one animal off.
+- People leave the list when they die. Warren Buffett was last on it on
+  1 December 2026.
 
 ## Chinese New Year dates
 

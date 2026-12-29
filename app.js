@@ -26,6 +26,17 @@ function el(tag, className, text) {
   return node;
 }
 
+/* ---------- About the numbers ---------- */
+
+function renderAbout({ total, asOf, excludedNoBirthYear, yearOnlyDates }) {
+  $("total").textContent = nf.format(total);
+  $("as-of").textContent = new Date(`${asOf}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long", year: "numeric", timeZone: "UTC",
+  });
+  $("unknown").textContent = nf.format(excludedNoBirthYear);
+  $("guesses").textContent = nf.format(yearOnlyDates);
+}
+
 /* ---------- Coin stacks ---------- */
 
 function coins(count) {
@@ -152,6 +163,7 @@ async function init() {
     return;
   }
 
+  renderAbout(dataset.meta);
   renderChart();
 
   const shared = new URL(window.location.href).searchParams.get("b");

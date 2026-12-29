@@ -44,7 +44,7 @@
 </section>
 
 <section class="stacks" aria-labelledby="stacks-title">
-  <h2 id="stacks-title">Who has the most?</h2>
+  <h2 id="stacks-title">Which animal has the most billionaires?</h2>
   <div class="chart" id="chart"></div>
   <p class="key"><i class="coin"></i> = 10 billionaires</p>
 </section>
@@ -52,9 +52,9 @@
 <dialog id="info" aria-labelledby="info-title">
   <h2 id="info-title">About the numbers</h2>
   <ul>
-    <li><b>2,564 people</b> from the Forbes 2023 list. 76 more have no known birth year.</li>
+    <li><b><span id="total"></span> people</b> from the Forbes list, <span id="as-of"></span>. <span id="unknown"></span> more have no known birthday.</li>
     <li><b>Zodiac years start at Chinese New Year</b>, not 1 January. Born in January or February? You may be the animal before.</li>
-    <li><b>375 are best guesses.</b> Only their birth year is known.</li>
+    <li><b><span id="guesses"></span> are best guesses.</b> Only their birth year is known.</li>
   </ul>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
