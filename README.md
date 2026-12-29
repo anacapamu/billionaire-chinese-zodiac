@@ -22,50 +22,19 @@ A birthday can be linked to directly: `?b=1964-01-12`.
 
 ## Deploy
 
-The site is hosted on GitHub Pages as a path on the main domain:
-`ninagetsbored.com/billionaire-chinese-zodiac/`. The path is the repo's name, so
-renaming the repo (say, to `billionaires`) changes the address. Nothing in the
-code depends on it: every path in the page is relative.
+The site is on GitHub Pages at
+<https://anacapamu.github.io/billionaire-chinese-zodiac/>.
 
 Every push to `main` runs the tests and publishes
 (`.github/workflows/deploy-pages.yml`). To publish by hand: Actions → Deploy to
 GitHub Pages → Run workflow.
 
-### Once, for all sites
+One-time setup: Settings → Pages → Build and deployment → Source → **GitHub
+Actions**. If a deploy ran before this was set, it failed; re-run it from the
+Actions tab.
 
-GitHub lets one repo per account, named `<account>.github.io`, share its custom
-domain with every other repo's Pages site. Making the blog that repo is what puts
-each side project at `ninagetsbored.com/<repo-name>/`, with no new DNS records.
-
-1. In `ngb-v2`: Settings → General → Repository name → `anacapamu.github.io`.
-2. In the same repo: Settings → Pages. Check that Custom domain is still
-   `ninagetsbored.com` (enter it again if not) and that Source is still GitHub
-   Actions.
-3. Actions → re-run the latest deploy, then check that ninagetsbored.com loads.
-   To undo all of this, rename the repo back.
-
-`chinese-games` has its own custom domain, so it is not affected.
-
-### For this site, and each new one
-
-1. Settings → Pages → Build and deployment → Source → **GitHub Actions**. Do this
-   before merging to `main`, or the first deploy fails; if it did, re-run it.
-2. Leave **Custom domain** empty. That is what makes the site use the shared one.
-3. Merge to `main`.
-
-For a new static site, copy `deploy-pages.yml` and change the files it stages and
-the test command. Use relative paths in the page (`app.js`, not `/app.js`), and
-do not name the repo after a blog folder such as `Lists` or `Museum`.
-
-### Linking from the blog
-
-The blog loads its own links without leaving the page, which would open a side
-project inside the blog's layout. Turn that off for the link, using HTML in the
-Markdown:
-
-```html
-<a href="https://ninagetsbored.com/billionaire-chinese-zodiac/" data-router-ignore>Billionaire zodiac</a>
-```
+The path is the repo's name, so renaming the repo changes the address. Nothing in
+the code depends on it: every path in the page is relative.
 
 ## Test
 
